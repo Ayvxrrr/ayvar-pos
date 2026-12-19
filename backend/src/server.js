@@ -17,6 +17,7 @@ import helmet from "helmet";
 import teamRouter from "./routes/team.js";
 import settingsRouter from "./routes/settings.js";
 import auditRouter from "./routes/audit.js";
+import assistantRouter from "./routes/assistant.js";
 import { validateProductionConfig, corsSettings } from "./config/productionSecurity.js";
 import { rateLimit } from "express-rate-limit";
 
@@ -73,6 +74,7 @@ app.use("/api/reports", requireAuth, requireBusinessActive, reportsRouter);
 app.use("/api/team", requireAuth, requireBusinessActive, teamRouter);
 app.use("/api/settings", requireAuth, requireBusinessActive, settingsRouter);
 app.use("/api/audit", requireAuth, requireBusinessActive, auditRouter);
+app.use("/api/assistant", requireAuth, requireBusinessActive, assistantRouter);
 
 
 app.use((err, req, res, next) => {

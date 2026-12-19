@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { FolderPlus, Pencil, RotateCcw, Search, Trash2, X, Tags } from "lucide-react";
+import {
+  IoPricetagsOutline, IoAddOutline, IoCreateOutline, IoRefreshOutline,
+  IoTrashOutline, IoCloseOutline, IoSearchOutline,
+} from "react-icons/io5";
 import { api } from "../services/api";
 import PageHeader from "../components/ui/PageHeader";
 import Notice from "../components/ui/Notice";
@@ -11,6 +14,7 @@ export default function CategoriesPage() {
   const [categories, setCategories] = useState([]);
   const [form, setForm] = useState(empty);
   const [editingId, setEditingId] = useState(null);
+  const [formOpen, setFormOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -25,11 +29,12 @@ export default function CategoriesPage() {
     reload().catch(err => setError(err.message)).finally(() => setLoading(false));
   }, []);
 
-  function cancel() { setEditingId(null); setForm(empty); }
+  function cancel() { setEditingId(null); setForm(empty); setFormOpen(false); }
+  function startNew() { cancel(); setError(""); setSuccess(""); setFormOpen(true); }
   function edit(category) {
     setEditingId(category.id);
     setForm({ name: category.name, description: category.description || "" });
-    setError(""); setSuccess("");
+    setFormOpen(true); setError(""); setSuccess("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -47,14 +52,13 @@ export default function CategoriesPage() {
   }
 
   async function toggle(category) {
-    const action = category.active ? "desactivar" : "reactivar";
-    if (!window.confirm(`¿Quieres ${action} «${category.name}»?`)) return;
+    if (!window.confirm(`¿${category.active ? "Desactivar" : "Reactivar"} «${category.name}»?`)) return;
     setBusy(true); setError(""); setSuccess("");
     try {
       await api(`/api/categories/${encodeURIComponent(category.id)}${category.active ? "" : "/restore"}`, {
         method: category.active ? "DELETE" : "PATCH",
       });
-      await reload(); setSuccess(`Categoría ${category.active ? "desactivada" : "reactivada"}.`);
+      await reload(); setSuccess(category.active ? "Categoría desactivada." : "Categoría reactivada.");
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
@@ -65,53 +69,52 @@ export default function CategoriesPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Un catálogo bien organizado" title="Categorías" description="Dale orden a tu tienda. Agrupa tus artículos y encuéntralos más fácilmente." />
+      <PageHeader icon={IoPricetagsOutline} title="Categorías">
+        <button type="button" onClick={startNew} className="btn btn-primary"><IoAddOutline size={17} /> Nueva</button>
+      </PageHeader>
       <Notice message={error} />
       <Notice message={success} type="success" />
-      <form onSubmit={save} className="panel mb-6 p-5 md:p-6">
+      {formOpen && <form onSubmit={save} className="panel page-enter mb-5 p-5">
         <div className="mb-4 flex items-center justify-between gap-2">
-          <h2 className="panel-title"><span className="section-icon"><FolderPlus size={20}/></span>{editingId ? "Editar categoría" : "Nueva categoría"}</h2>
-          {editingId && <button type="button" onClick={cancel} className="btn btn-ghost"><X size={16}/> Cancelar</button>}
+          <h2 className="panel-title"><span className="section-icon size-9"><IoPricetagsOutline size={17} /></span>{editingId ? "Editar categoría" : "Nueva categoría"}</h2>
+          <button type="button" onClick={cancel} aria-label="Cerrar" className="icon-button size-9"><IoCloseOutline size={17} /></button>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3.5 md:grid-cols-2">
           <label className="field-label">Nombre *
-            <input required minLength={2} maxLength={60} value={form.name}
-              onChange={e => setForm(s => ({ ...s, name: e.target.value }))}
-              placeholder="Ej. Electrónica" className="field mt-2" />
+            <input required minLength={2} maxLength={60} value={form.name} onChange={e => setForm(s => ({ ...s, name: e.target.value }))} placeholder="Electrónica" className="field mt-1.5" />
           </label>
           <label className="field-label">Descripción
-            <input maxLength={200} value={form.description}
-              onChange={e => setForm(s => ({ ...s, description: e.target.value }))}
-              placeholder="Artículos y accesorios" className="field mt-2" />
+            <input maxLength={200} value={form.description} onChange={e => setForm(s => ({ ...s, description: e.target.value }))} placeholder="Artículos y accesorios" className="field mt-1.5" />
           </label>
         </div>
-        <button disabled={busy} className="btn btn-primary mt-5">
-          <FolderPlus size={18} /> {busy ? "Guardando..." : editingId ? "Guardar cambios" : "Crear categoría"}
-        </button>
-      </form>
+        <div className="mt-4 flex gap-2">
+          <button disabled={busy} className="btn btn-primary">{busy ? "Guardando..." : editingId ? "Guardar cambios" : "Crear categoría"}</button>
+          <button type="button" onClick={cancel} disabled={busy} className="btn btn-secondary">Cancelar</button>
+        </div>
+      </form>}
 
       <section className="panel overflow-hidden">
         <div className="panel-heading">
-          <h2 className="panel-title"><Tags size={18}/> Categorías registradas <span className="badge badge-neutral">{categories.length}</span></h2>
+          <h2 className="panel-title"><IoPricetagsOutline size={17} /> Categorías <span className="badge badge-neutral">{categories.length}</span></h2>
           <label className="search-field">
-            <Search size={17}/><input aria-label="Buscar categorías" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar categoría..." className="w-40" />
+            <IoSearchOutline size={16} /><input aria-label="Buscar categorías" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar..." className="w-36 sm:w-44" />
           </label>
         </div>
-        {loading ? <EmptyState loading title="Cargando categorías..."/> : visible.length === 0
-          ? <EmptyState icon={Tags} title="No hay categorías para mostrar" description="Crea una categoría para empezar a organizar tus productos."/>
-          : <div className="overflow-x-auto"><table className="data-table min-w-[620px]">
-              <thead><tr><th>Categoría</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
-              <tbody>{visible.map(c => <tr key={c.id}>
-                <td><div className="flex items-center gap-3"><span className="section-icon size-9 rounded-lg"><Tags size={16}/></span><div>{c.name}<p className="mt-1 text-[10px] font-normal text-slate-400">{c.id}</p></div></div></td>
-                <td className="text-slate-500">{c.description || "—"}</td>
-                <td><span className={`badge ${c.active ? "badge-success" : "badge-warning"}`}>{c.active ? "Activa" : "Inactiva"}</span></td>
-                <td className="p-4"><div className="flex gap-3">
-                  {c.active && <button disabled={busy} title="Editar" aria-label={`Editar ${c.name}`} onClick={()=>edit(c)} className="text-brand-600"><Pencil size={17}/></button>}
-                  <button disabled={busy} title={c.active ? "Desactivar" : "Reactivar"} aria-label={`${c.active ? "Desactivar" : "Reactivar"} ${c.name}`} onClick={()=>toggle(c)} className="text-slate-400 hover:text-rose-600">
-                    {c.active ? <Trash2 size={18}/> : <RotateCcw size={18}/>}</button>
-                </div></td>
-              </tr>)}</tbody>
-            </table></div>}
+        {loading ? <EmptyState loading title="Cargando..." /> : visible.length === 0
+          ? <EmptyState icon={IoPricetagsOutline} title="Sin categorías" />
+          : <div className="overflow-x-auto"><table className="data-table min-w-[600px]">
+            <thead><tr><th>Categoría</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody>{visible.map(c => <tr key={c.id}>
+              <td><div className="flex items-center gap-2.5"><span className="section-icon size-8 rounded-lg"><IoPricetagsOutline size={15} /></span>{c.name}</div></td>
+              <td className="text-slate-500">{c.description || "—"}</td>
+              <td><span className={`badge ${c.active ? "badge-success" : "badge-warning"}`}>{c.active ? "Activa" : "Inactiva"}</span></td>
+              <td><div className="flex gap-1.5">
+                {c.active && <button disabled={busy} title="Editar" aria-label={`Editar ${c.name}`} onClick={() => edit(c)} className="text-brand-600"><IoCreateOutline size={17} /></button>}
+                <button disabled={busy} title={c.active ? "Desactivar" : "Reactivar"} aria-label={`${c.active ? "Desactivar" : "Reactivar"} ${c.name}`} onClick={() => toggle(c)} className="text-slate-400 hover:text-rose-600">
+                  {c.active ? <IoTrashOutline size={17} /> : <IoRefreshOutline size={17} />}</button>
+              </div></td>
+            </tr>)}</tbody>
+          </table></div>}
       </section>
     </div>
   );

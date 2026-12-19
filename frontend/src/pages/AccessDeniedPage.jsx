@@ -1,30 +1,17 @@
-
 import { Link } from "react-router-dom";
-import { ShieldAlert, ArrowLeft } from "lucide-react";
+import { IoShieldHalfOutline, IoArrowBackOutline } from "react-icons/io5";
 
 export default function AccessDeniedPage() {
   return (
     <div className="flex min-h-[65vh] items-center justify-center">
-      <div className="panel max-w-lg p-7 text-center sm:p-12">
-        <div className="mx-auto flex size-20 items-center justify-center rounded-3xl border border-amber-100 bg-amber-50 text-amber-600">
-          <ShieldAlert size={40} />
+      <div className="panel page-enter max-w-md p-8 text-center sm:p-10">
+        <div className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-amber-100 bg-amber-50 text-amber-600">
+          <IoShieldHalfOutline size={32} />
         </div>
-
-        <h1 className="mt-6 text-3xl font-extrabold">
-          Acceso restringido
-        </h1>
-
-        <p className="mt-4 text-sm leading-relaxed text-slate-500">
-          Tu cuenta no tiene permisos para acceder
-          a esta sección de Ayvar POS.
-        </p>
-
-        <Link
-          to="/panel"
-          className="btn btn-primary mt-7"
-        >
-          <ArrowLeft size={18} />
-          Regresar al Dashboard
+        <h1 className="mt-5 text-2xl font-extrabold">Acceso restringido</h1>
+        <p className="mt-2 text-sm text-slate-500">Sin permisos para esta sección.</p>
+        <Link to="/panel" className="btn btn-primary mt-6">
+          <IoArrowBackOutline size={16} /> Ir al inicio
         </Link>
       </div>
     </div>

@@ -2,8 +2,6 @@ import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import LoginPage from "./pages/LoginPage";
-import DashboardPage from "./pages/DashboardPage";
-import ModulePage from "./pages/ModulePage";
 import AccessDeniedPage from "./pages/AccessDeniedPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import ProductsPage from "./pages/ProductsPage";
@@ -22,7 +20,7 @@ import Logo from "./components/ui/Logo";
 import EmptyState from "./components/ui/EmptyState";
 
 function Loading() {
-  return <div className="flex min-h-screen flex-col items-center justify-center"><Logo size={48} /><EmptyState loading title="Preparando tu espacio de trabajo" description="Verificando sesión..." /></div>;
+  return <div className="flex min-h-screen flex-col items-center justify-center"><Logo size={44} /><EmptyState loading title="Cargando..." /></div>;
 }
 function RequireAuth() {
   const { session, loading } = useAuth();

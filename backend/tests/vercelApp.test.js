@@ -39,7 +39,7 @@ test("salud anuncia la protección necesaria para activar las cuentas públicas"
   assert.equal((await response.json()).capabilities.publicDemo, 1);
 });
 
-for (const path of ["/api/me", "/api/products", "/api/customers", "/api/team", "/api/reports/summary"]) {
+for (const path of ["/api/me", "/api/products", "/api/customers", "/api/team", "/api/reports/summary", "/api/assistant"]) {
   test(`Vercel conserva la protección de ${path}`, async () => {
     const response = await fetch(`${baseURL}${path}`);
     assert.equal(response.status, 401);

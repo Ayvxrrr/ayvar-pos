@@ -15,8 +15,13 @@ Abre tu proyecto de Vercel → **Settings → Environment Variables**. Para **Pr
 | `FIREBASE_PROJECT_ID` | El ID de tu proyecto Firebase, el mismo que `VITE_FIREBASE_PROJECT_ID` |
 | `FRONTEND_URL` | `https://ayvar-pos.vercel.app` |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | El contenido JSON completo de tu cuenta de servicio Firebase Admin |
+| `GEMINI_API_KEY` | Clave de Google AI Studio para el asistente IA (marcar como **Sensitive/Secret**) |
+| `GEMINI_MODEL` | `gemini-2.5-flash` (opcional; es el valor por defecto) |
 
-Marca `FIREBASE_SERVICE_ACCOUNT_JSON` como **Secret** (o **Sensitive**, según la interfaz). Si ya tienes el archivo
+Marca `FIREBASE_SERVICE_ACCOUNT_JSON` y `GEMINI_API_KEY` como **Secret** (o **Sensitive**, según la interfaz).
+Nunca uses el prefijo `VITE_` para `GEMINI_API_KEY`: esa clave solo debe existir en el servidor Express.
+Las variables de Vercel solo se aplican a despliegues nuevos; después de guardarlas haz **Redeploy**.
+El archivo local `backend/.env` es solo para desarrollo, está ignorado por Git y no se sube a Vercel. Si ya tienes el archivo
 `backend/secrets/firebase-service-account.json` para desarrollo, ábrelo localmente y copia su contenido
 directamente al campo de Vercel, sin comillas adicionales ni bloques Markdown.
 No lo pegues en chats, capturas, comandos, GitHub ni variables `VITE_*`.
@@ -75,6 +80,7 @@ Cuando el despliegue muestre **Ready**, prueba:
 - `https://ayvar-pos.vercel.app/login`: abre directamente y también al actualizar la página.
 - `https://ayvar-pos.vercel.app/api/health`: devuelve JSON con `success: true`.
 - `https://ayvar-pos.vercel.app/api/me` sin iniciar sesión: devuelve HTTP **401**, no HTML de React.
+- `https://ayvar-pos.vercel.app/api/assistant` sin iniciar sesión: devuelve HTTP **401** (confirma que la ruta del asistente está desplegada).
 - Inicia sesión con una cuenta existente y autorizada; comprueba consultas y permisos.
   La prueba de salud solo confirma que Express arranca, no verifica por sí sola el acceso a Firestore.
 
@@ -99,6 +105,10 @@ Sin SMTP el resto del sistema puede funcionar, pero las invitaciones no se envia
   No es un error del JSON de Firebase y no requiere desactivar la verificación de tokens.
 - **401 en `/api/me` sin sesión:** es correcto; la API exige un token Firebase válido.
 - **403 con sesión:** verifica el perfil, rol y negocio activo en Firestore, sin desactivar los controles de acceso.
+- **El asistente responde “falta GEMINI_API_KEY”:** agrega la variable en Vercel para **Production**, guarda y haz **Redeploy**. Si solo la agregaste al proyecto local, Vercel no la conoce.
+- **El asistente responde “Revisa la configuración de Gemini”:** la clave es inválida, expiró o la API de Gemini no está habilitada en Google AI Studio.
+- **El asistente responde 429:** se agotó la cuota gratuita o el límite de 25 consultas cada 5 minutos.
+- **404 en `/api/assistant`:** el último despliegue no incluye los cambios del asistente; sube el código a `master` y vuelve a desplegar.
 - **Solo cambiaste variables:** haz un nuevo despliegue para que las use.
 
 Documentación oficial: [Services](https://vercel.com/docs/services),
