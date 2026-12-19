@@ -29,10 +29,10 @@ function getTransporter() {
 
 export async function emailInvitation({ to, name, businessName, resetLink }) {
   const frontend = process.env.FRONTEND_URL || "http://localhost:5173";
-  const subject = `Invitación a Ayvar POS — ${businessName}`;
+  const subject = `Invitación a Kaja+ — ${businessName}`;
   const text = [
     `Hola ${name}:`, "",
-    `Te invitaron a trabajar en ${businessName} utilizando Ayvar POS.`,
+    `Te invitaron a trabajar en ${businessName} utilizando Kaja+.`,
     "Para establecer tu contraseña, abre este enlace personal:",
     resetLink, "",
     "Luego inicia sesión en:", frontend + "/login", "",

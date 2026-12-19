@@ -94,14 +94,14 @@ export default function AssistantWidget() {
   );
 
   return (
-    <section id="assistant-panel" role="dialog" aria-label="Asistente Ayvar POS"
+    <section id="assistant-panel" role="dialog" aria-label="Asistente Kaja+"
       className="assistant-panel fixed inset-x-3 bottom-3 z-50 flex h-[min(560px,calc(100svh-1.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[390px]">
       <header className="assistant-header flex shrink-0 items-center justify-between gap-3 px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
           <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-200"><IoSparklesOutline size={17} /></span>
           <div>
             <p className="text-sm leading-tight font-extrabold">Asistente</p>
-            <p className="text-[10px] text-slate-300">Ayvar POS</p>
+            <p className="text-[10px] text-slate-300">Kaja+</p>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -146,7 +146,7 @@ export default function AssistantWidget() {
 
       <form onSubmit={event => { event.preventDefault(); ask(); }} className="flex shrink-0 items-center gap-2 border-t border-slate-100 bg-white p-3">
         <input ref={inputRef} value={input} onChange={event => setInput(event.target.value)}
-          maxLength={1000} aria-label="Pregunta al asistente" placeholder="Pregunta sobre Ayvar POS..."
+          maxLength={1000} aria-label="Pregunta al asistente" placeholder="Pregunta sobre Kaja+..."
           className="field min-h-10 flex-1 bg-slate-50" />
         <button type="submit" disabled={busy || input.trim().length < 2} aria-label="Enviar pregunta" title="Enviar"
           className="btn btn-primary min-h-10 w-10 shrink-0 px-0">

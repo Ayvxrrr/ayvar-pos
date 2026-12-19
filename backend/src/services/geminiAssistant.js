@@ -3,7 +3,7 @@ import { HttpError } from "../utils/api.js";
 const DEFAULT_MODEL = "gemini-2.5-flash";
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
-const SYSTEM_GUIDE = `Eres el asistente oficial de Ayvar POS, un sistema web de gestión comercial (punto de venta, inventario, clientes y reportes) en español para Perú. Trabaja en soles (PEN, símbolo S/).
+const SYSTEM_GUIDE = `Eres el asistente oficial de Kaja+, un sistema web de gestión comercial (punto de venta, inventario, clientes y reportes) en español para Perú. Trabaja en soles (PEN, símbolo S/).
 
 TU FUNCIÓN
 - Explicar cómo funciona el sistema y guiar al usuario según su rol y la pantalla actual.
@@ -36,7 +36,7 @@ ACLARACIONES IMPORTANTES
 - El ticket es interno y no es un comprobante electrónico válido ante SUNAT.
 - Los pagos con Tarjeta, Transferencia o Yape son declarados por el cajero: el sistema no verifica el abono bancario ni pasarelas de pago.
 - Los ingresos de reportes no son utilidades.
-- Si el usuario pregunta algo ajeno a Ayvar POS, indícalo brevemente y ofrécele ayuda sobre el sistema.`;
+- Si el usuario pregunta algo ajeno a Kaja+, indícalo brevemente y ofrécele ayuda sobre el sistema.`;
 
 function normalizeRole(role) {
   return ["admin", "cashier", "warehouse"].includes(role) ? role : "unknown";

@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-/* Logo de Ayvar POS: bolsa de compra con visto de venta confirmada. */
+/* Logo de Kaja+: bolsa de compra con visto de venta confirmada. */
 export default function Logo({ size = 40, className = "" }) {
   const gradientId = useId();
   return (
@@ -11,7 +11,7 @@ export default function Logo({ size = 40, className = "" }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Ayvar POS"
+      aria-label="Kaja+"
       className={className}
     >
       <defs>

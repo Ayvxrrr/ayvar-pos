@@ -18,7 +18,7 @@ router.get("/sales.csv", asyncRoute(async (req, res) => {
   const report = await loadReport(req);
   res.setHeader("Content-Type", "text/csv; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Content-Disposition", `attachment; filename="ayvar-pos-ventas-${report.period.from}-${report.period.to}.csv"`);
+  res.setHeader("Content-Disposition", `attachment; filename="kaja-plus-ventas-${report.period.from}-${report.period.to}.csv"`);
   res.send(salesCsv(report));
 }));
 

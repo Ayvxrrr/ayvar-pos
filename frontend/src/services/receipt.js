@@ -16,7 +16,7 @@ export async function downloadSaleReceipt(saleId) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = `ayvar-pos-ticket-${saleId.slice(0, 8)}.pdf`;
+  anchor.download = `kaja-plus-ticket-${saleId.slice(0, 8)}.pdf`;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();

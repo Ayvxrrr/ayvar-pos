@@ -1,4 +1,4 @@
-name: Ayvar POS - Integracion continua
+name: Kaja+ - Integracion continua
 on:
   push:
     branches: [main, master]

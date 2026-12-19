@@ -14,7 +14,7 @@ const dateText = value => {
 export function createReceiptPDF({ sale, business, output }) {
   const pdf = new PDFDocument({ size: "A4", margin: 44, info: {
     Title: `Constancia interna ${sale.id.slice(0, 8).toUpperCase()}`,
-    Author: "Ayvar POS",
+    Author: "Kaja+",
   }});
   pdf.on("error", error => output.destroy(error));
   pdf.pipe(output);
@@ -46,7 +46,7 @@ export function createReceiptPDF({ sale, business, output }) {
 
   pdf.rect(0, 0, 595, 116).fill(navy);
   pdf.fillColor("#ffffff").font("Helvetica-Bold").fontSize(24)
-    .text("AYVAR POS", 44, 39, { width: maxX });
+    .text("KAJA+", 44, 39, { width: maxX });
   pdf.font("Helvetica").fontSize(10).fillColor("#cbd5e1")
     .text("CONSTANCIA INTERNA DE VENTA", 44, 76, { width: maxX });
   pdf.y = 139;
@@ -111,6 +111,6 @@ export function createReceiptPDF({ sale, business, output }) {
     pdf.moveDown(0.5);
   }
   pdf.font("Helvetica").fontSize(9).fillColor(muted)
-    .text("Documento informativo generado a partir de una venta registrada en Ayvar POS.", { align: "center", width: maxX });
+    .text("Documento informativo generado a partir de una venta registrada en Kaja+.", { align: "center", width: maxX });
   pdf.end();
 }

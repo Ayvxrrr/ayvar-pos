@@ -177,7 +177,7 @@ router.patch("/:uid/status", asyncRoute(async (req, res) => {
       await adminAuth.updateUser(ref.id, { disabled: true });
     } catch (err) {
       console.error("Cuenta bloqueada en Firestore, pendiente Firebase Auth UID:", ref.id, err.code);
-      throw new HttpError(502, "Acceso bloqueado en Ayvar POS. Revisa la sincronización con Firebase Authentication.");
+      throw new HttpError(502, "Acceso bloqueado en Kaja+. Revisa la sincronización con Firebase Authentication.");
     }
   } else {
     // Primero Auth y luego Firestore. Si falla la BD, requireAuth aún deniega acceso.

@@ -29,7 +29,7 @@ export async function downloadReport(from, to, format) {
   const url = URL.createObjectURL(fileBlob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `ayvar-pos-${format === "csv" ? "ventas" : "reporte"}-${from}-${to}.${format}`;
+  link.download = `kaja-plus-${format === "csv" ? "ventas" : "reporte"}-${from}-${to}.${format}`;
   document.body.append(link);
   link.click();
   link.remove();

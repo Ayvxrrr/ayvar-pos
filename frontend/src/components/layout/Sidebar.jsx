@@ -47,7 +47,7 @@ export default function Sidebar({ open, onClose }) {
       <div className="sidebar-brand flex h-16 shrink-0 items-center justify-between px-5">
         <div className="flex items-center gap-2.5">
           <Logo size={32} />
-          <p className="text-lg font-extrabold tracking-tight text-white">ayvar<span className="ml-1.5 rounded-md bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-300">POS</span></p>
+          <p className="text-lg font-extrabold tracking-tight text-white">Kaja<span className="text-emerald-300">+</span></p>
         </div>
         <button type="button" onClick={onClose} aria-label="Cerrar menú" className="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden"><IoCloseOutline size={19} /></button>
       </div>

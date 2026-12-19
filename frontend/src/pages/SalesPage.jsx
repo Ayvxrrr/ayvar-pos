@@ -42,7 +42,7 @@ function loadDraft(storageKey) {
 export default function SalesPage() {
   const { session } = useAuth();
   const navigate = useNavigate();
-  const storageKey = `ayvar-pos:checkout:${session.business.id}:${session.user.uid}`;
+  const storageKey = `kaja-plus:checkout:${session.business.id}:${session.user.uid}`;
   const [initialDraft] = useState(() => loadDraft(storageKey));
   const [cart, setCart] = useState(initialDraft.cart);
   const [requestId, setRequestId] = useState(initialDraft.requestId);

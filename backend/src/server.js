@@ -31,7 +31,7 @@ app.use(cors(corsSettings()));
 app.use(express.json({ limit: "50kb" }));
 
 app.get("/api/health", (req, res) => res.json({
-  success: true, project: "Ayvar POS", message: "Backend funcionando correctamente",
+  success: true, project: "Kaja+", message: "Backend funcionando correctamente",
   capabilities: { publicDemo: 1 },
 }));
 
@@ -85,7 +85,7 @@ app.use((err, req, res, next) => {
 });
 
 if (process.env.VERCEL !== "1") {
-  app.listen(PORT, () => console.log(`Ayvar POS API: http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(`Kaja+ API: http://localhost:${PORT}`));
 }
 
 export default app;

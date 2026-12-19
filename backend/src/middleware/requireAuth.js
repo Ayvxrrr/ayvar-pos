@@ -34,7 +34,7 @@ export async function requireAuth(req, res, next) {
 
     if (!userDoc.exists) {
       return res.status(403).json({
-        error: "Usuario sin acceso a Ayvar POS.",
+        error: "Usuario sin acceso a Kaja+.",
       });
     }
 

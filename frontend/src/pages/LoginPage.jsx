@@ -35,10 +35,10 @@ export default function LoginPage() {
 
   return (
     <main className="login-page">
-      <section className="login-story" aria-label="Ayvar POS">
+      <section className="login-story" aria-label="Kaja+">
         <div className="flex items-center gap-3">
           <Logo size={36} />
-          <span className="text-xl font-extrabold tracking-tight">ayvar<span className="ml-1.5 rounded-md bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-300">POS</span></span>
+          <span className="text-xl font-extrabold tracking-tight">Kaja<span className="text-emerald-300">+</span></span>
         </div>
         <div className="my-auto pt-12">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[.16em] text-emerald-200">
@@ -71,10 +71,10 @@ export default function LoginPage() {
       <section className="login-form-side">
         <div className="login-form-inner page-enter">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <Logo size={34} /><span className="text-xl font-extrabold tracking-tight text-slate-800">ayvar <span className="text-brand-600">POS</span></span>
+            <Logo size={34} /><span className="text-xl font-extrabold tracking-tight text-slate-800">Kaja<span className="text-brand-600">+</span></span>
           </div>
           <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-ink-800 text-white shadow-lg shadow-slate-900/10"><IoLockClosedOutline size={21} /></div>
-          <h1 className="text-[28px] leading-tight font-extrabold tracking-tight sm:text-[30px]">Ayvar POS</h1>
+          <h1 className="text-[28px] leading-tight font-extrabold tracking-tight sm:text-[30px]">Kaja<span className="text-brand-600">+</span></h1>
           <p className="mt-1.5 mb-7 text-sm text-slate-500">Inicia sesión para continuar.</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -112,7 +112,7 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-[11px] text-slate-400">Acceso restringido a tu equipo.</p>
         </div>
-        <p className="login-footer">© {new Date().getFullYear()} Ayvar POS</p>
+        <p className="login-footer">© {new Date().getFullYear()} Kaja+</p>
       </section>
     </main>
   );

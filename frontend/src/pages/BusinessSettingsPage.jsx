@@ -79,7 +79,7 @@ export default function BusinessSettingsPage() {
               <div className="h-1.5 w-16 rounded bg-slate-100" /><div className="h-1.5 w-24 rounded bg-slate-100" />
             </div>
             <p className="break-words text-[11px] font-semibold text-brand-700">{form.receiptFooter || "Gracias por su compra"}</p>
-            <p className="mt-4 text-[7px] tracking-[.16em] text-slate-400">AYVAR POS · TICKET INTERNO</p>
+            <p className="mt-4 text-[7px] tracking-[.16em] text-slate-400">KAJA+ · TICKET INTERNO</p>
           </div>
         </div>
       </aside>

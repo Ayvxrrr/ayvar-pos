@@ -80,7 +80,7 @@ async function prepare(db, auth, projectId, FieldValue) {
     const stamp = () => FieldValue.serverTimestamp();
     const batch = db.batch();
     const marker = { publicDemo: true, demoProvisioningId: record.provisionId };
-    batch.create(business, { ...marker, name: "Ayvar POS · Demo pública", active: false, currency: "PEN",
+    batch.create(business, { ...marker, name: "Kaja+ · Demo pública", active: false, currency: "PEN",
       address: "Negocio ficticio de demostración", phone: "", taxId: "",
       receiptFooter: "Demostración con datos ficticios. Ticket interno sin validez fiscal.",
       createdAt: stamp(), updatedAt: stamp() });

@@ -48,7 +48,7 @@ export async function loadReport(req) {
   const sales = saleDocs.docs.map(doc => ({ id: doc.id, ...doc.data(), createdAt: doc.data().createdAt?.toDate?.() }));
   const products = productDocs.docs.map(doc => ({ sku: doc.id, ...doc.data() }));
   try {
-    return { ...aggregateReport({ sales, products, from, to }), businessName: String(businessDoc.data()?.name || "Ayvar POS") };
+    return { ...aggregateReport({ sales, products, from, to }), businessName: String(businessDoc.data()?.name || "Kaja+") };
   } catch (err) {
     throw new HttpError(422, err.message);
   }

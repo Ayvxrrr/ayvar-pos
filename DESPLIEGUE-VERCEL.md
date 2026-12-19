@@ -1,4 +1,4 @@
-# Ayvar POS completo en Vercel
+# Kaja+ completo en Vercel
 
 Se conserva el proyecto y dominio `https://ayvar-pos.vercel.app`.
 El `vercel.json` de la raíz define dos **Services**: React/Vite en `/` y Express en `/api/**`.

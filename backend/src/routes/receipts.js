@@ -23,7 +23,7 @@ router.get("/:id/pdf", requireRole("admin", "cashier"), asyncRoute(async (req, r
 
   res.setHeader("Content-Type", "application/pdf");
   res.setHeader("Cache-Control", "private, no-store");
-  res.setHeader("Content-Disposition", `attachment; filename="ayvar-pos-ticket-${saleDoc.id.slice(0, 8)}.pdf"`);
+  res.setHeader("Content-Disposition", `attachment; filename="kaja-plus-ticket-${saleDoc.id.slice(0, 8)}.pdf"`);
   createReceiptPDF({ sale: { id: saleDoc.id, ...saleDoc.data() }, business: businessDoc.data(), output: res });
 }));
 
